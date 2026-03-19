@@ -1,0 +1,53 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: massive-custom-ccc
+  description: Notificaciones custom de masivos
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  links:
+    - url: https://dev.azure.com/CelulaSoporteCasaCliente/ComunicacionCliente/_git/massive-custom-ccc?ref=test
+      title: massive-custom-ccc
+  tags:
+    - segmento-convergente
+    - producto-fijo
+    - dom-funcional-aprovisionamiento
+    - integration-reuso
+    - lenguaje-net-core
+spec:
+  type: openapi
+  owner: CelulaSoporteCasaCliente
+  lifecycle: production
+  system: system:default/aks
+  definition:
+    $text: /docs/openapi.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: massive-custom-ccc
+  description: Notificaciones custom de masivos
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  links:
+    - url: https://dev.azure.com/CelulaSoporteCasaCliente/ComunicacionCliente/_git/massive-custom-ccc?ref=test
+      title: massive-custom-ccc
+  tags:
+    - segmento:convergente
+    - producto:fijo
+    - dom-funcional:aprovisionamiento
+    - integration:reuso
+    - lenguaje:net-core
+spec:
+  type: service
+  owner: CelulaSoporteCasaCliente
+  lifecycle: production
+  system: system:default/aks
+  dependsOn:
+    - component:default/comunicacioncliente
+  providesApis:
+    - massive-custom-ccc
+  apiConsumedBy:
+    - component:default/comunicacioncliente
+  consumesApis:
+    - component:default/comunicacioncliente

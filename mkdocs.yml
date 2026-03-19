@@ -1,0 +1,8 @@
+site_name: 'massive-custom-ccc'
+
+nav:
+  - Control de Versiones: index.md
+  - Description: 01.-Descripcion-General-de-la-Integracion.md
+
+plugins:
+  - techdocs-core

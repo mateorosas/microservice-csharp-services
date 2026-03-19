@@ -1,0 +1,7 @@
+{
+    "kiuwan-license": "Micro.OpenShift.Colombia",
+    "test-namespace": "comunicacion-cliente",
+    "dev-namespace": "comunicacion-cliente",
+    "prod-namespace": "comunicacion-cliente",
+    "dotnet-version": "8.0.100"
+}

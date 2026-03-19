@@ -1,0 +1,217 @@
+openapi: 3.0.1
+info:
+  title: API REST ASP.NET Core
+  description: API REST con ASP.NET Core para los microservicios de Telefonica
+  version: v1.0
+paths:
+  /telefonica/v1/massive-custom-ccc/allData:
+    get:
+      tags:
+        - Data
+      summary: Obtener la data Completa
+      responses:
+        '200':
+          description: Success
+  /telefonica/v1/massive-custom-ccc/dataById:
+    get:
+      tags:
+        - Data
+      summary: Obtener la data por Id
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          style: form
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+    post:
+      tags:
+        - Service
+      summary: Obtener Data por Id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestDataById'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/RequestDataById'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/RequestDataById'
+      responses:
+        '200':
+          description: Success
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Result'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+  /telefonica/v1/massive-custom-ccc/insertData:
+    post:
+      tags:
+        - Data
+      summary: Inserta la data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+      responses:
+        '200':
+          description: Success
+  /telefonica/v1/massive-custom-ccc/updateData:
+    put:
+      tags:
+        - Data
+      summary: Actualiza la data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TbInfData'
+      responses:
+        '200':
+          description: Success
+  /telefonica/v1/massive-custom-ccc/deleteData:
+    delete:
+      tags:
+        - Data
+      summary: Elimina la data por Id
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          style: form
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+  /telefonica/v1/massive-custom-ccc/originData:
+    get:
+      tags:
+        - Service
+      summary: Obtener la data Completa
+      responses:
+        '200':
+          description: Success
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Result'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+  /telefonica/v1/massive-custom-ccc/typeData:
+    get:
+      tags:
+        - Service
+      summary: Obtener por Tipo de Data
+      responses:
+        '200':
+          description: Success
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Result'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+  /telefonica/v1/massive-custom-ccc/editData:
+    post:
+      tags:
+        - Service
+      summary: Editar la Data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestBagId'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/RequestBagId'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/RequestBagId'
+      responses:
+        '200':
+          description: Success
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Result'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+components:
+  schemas:
+    RequestBagId:
+      type: object
+      properties:
+        id_tipo_bolsa:
+          type: integer
+          format: int32
+          nullable: true
+      additionalProperties: false
+    RequestDataById:
+      type: object
+      additionalProperties: false
+    Result:
+      type: object
+      properties:
+        error:
+          type: integer
+          format: int32
+        message:
+          type: string
+          nullable: true
+        values:
+          nullable: true
+      additionalProperties: false
+    TbInfData:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        value:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+          nullable: true
+      additionalProperties: false
